@@ -48,7 +48,7 @@ $dql_kadence = function_exists( '\Kadence\kadence' ) ? \Kadence\kadence() : null
 					<?php dql_the_reading_time(); ?>
 				</span>
 				<span class="dql-bai__meta-cham" aria-hidden="true">·</span>
-				<span class="dql-bai__meta-muc"><?php dql_the_updated(); ?></span>
+				<span class="dql-bai__meta-muc dql-bai__meta-ngay"><?php dql_the_dates(); ?></span>
 
 				<span class="dql-bai__nut">
 					<button type="button" class="dql-nut-tron" data-dql-luu="<?php the_ID(); ?>" aria-pressed="false" aria-label="<?php esc_attr_e( 'Lưu bài để đọc sau', 'kadence-daquylucyen' ); ?>">

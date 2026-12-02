@@ -94,6 +94,47 @@ function dql_the_updated( $post = null ) {
 }
 
 /**
+ * Dòng ngày ở đầu bài: "Đăng T4/2019 · Cập nhật T11/2026".
+ *
+ * Thẻ bài và trang chủ vẫn chỉ in ngày sửa (xem dql_the_updated). Riêng trong
+ * bài, audit SEO 30/11/2026 chỉ ra rằng giấu ngày đăng gốc làm người đọc và
+ * Google không biết bài viết từ bao giờ, trong khi schema vẫn khai 2019 — hai
+ * nguồn nói hai điều. Đặt ngày đăng cạnh ngày sửa thì bài cũ không còn trông bỏ
+ * hoang: ngay sau đó là tháng bài được soát lại.
+ *
+ * Đăng và sửa cùng tháng thì chỉ in một ngày.
+ *
+ * @param int|WP_Post|null $post Bài viết.
+ */
+function dql_the_dates( $post = null ) {
+	$post = get_post( $post );
+
+	if ( ! $post ) {
+		return;
+	}
+
+	$dang = get_post_time( 'Y-n', false, $post );
+	$sua  = get_post_modified_time( 'Y-n', false, $post );
+
+	if ( $dang !== $sua ) {
+		printf(
+			'<time class="dql-published" datetime="%1$s">%2$s</time><span class="dql-ngay-cham" aria-hidden="true">·</span>',
+			esc_attr( (string) get_post_time( 'c', false, $post ) ),
+			esc_html(
+				sprintf(
+					/* translators: 1: số tháng, 2: năm. */
+					__( 'Đăng T%1$s/%2$s', 'kadence-daquylucyen' ),
+					(string) get_post_time( 'n', false, $post ),
+					(string) get_post_time( 'Y', false, $post )
+				)
+			)
+		);
+	}
+
+	dql_the_updated( $post );
+}
+
+/**
  * Lấy ba chuyên mục làm trụ nội dung cho trang chủ.
  *
  * Ưu tiên lựa chọn trong Customizer. Nếu chủ site chưa chọn gì, lấy ba chuyên mục

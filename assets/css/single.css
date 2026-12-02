@@ -123,6 +123,13 @@
 	.dql-bai__meta-muc .dql-icon {
 		display: none;
 	}
+
+	/* Ngày đăng + ngày sửa xuống hàng riêng dưới cùng, để thời gian đọc và
+	   hai nút vẫn chung hàng đầu. */
+	.dql-bai__meta-ngay {
+		order: 3;
+		flex-basis: 100%;
+	}
 }
 
 /* Nút tròn 44px viền mảnh — cùng dáng nút tìm kiếm, đổi nền ở header. */

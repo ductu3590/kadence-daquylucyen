@@ -46,14 +46,14 @@ remove_action( 'kadence_single_before_inner_content', 'dql_toc_render' );
 remove_action( 'kadence_single_before_entry_content', 'dql_single_reading_time' );
 
 /**
- * Đường dẫn đầu bài: Trang chủ › chuyên mục cha › chuyên mục.
+ * Các mục của đường dẫn đầu bài: Trang chủ › chuyên mục cha › chuyên mục.
  *
- * Dừng ở chuyên mục, không lặp lại tiêu đề bài: tiêu đề nằm ngay bên dưới, cỡ
- * 44px. Không in schema — Rank Math đã in BreadcrumbList cho bài viết.
+ * Dùng chung cho phần hiển thị và schema BreadcrumbList, để hai thứ luôn khớp.
  *
  * @param WP_Term|null $cat Chuyên mục chính của bài.
+ * @return array[] Mỗi phần tử gồm ten, url.
  */
-function dql_single_breadcrumb( $cat ) {
+function dql_single_breadcrumb_items( $cat ) {
 	$muc = array(
 		array(
 			'ten' => __( 'Trang chủ', 'kadence-daquylucyen' ),
@@ -78,6 +78,20 @@ function dql_single_breadcrumb( $cat ) {
 			'url' => get_category_link( $cat->term_id ),
 		);
 	}
+
+	return $muc;
+}
+
+/**
+ * Đường dẫn đầu bài.
+ *
+ * Dừng ở chuyên mục, không lặp lại tiêu đề bài: tiêu đề nằm ngay bên dưới, cỡ
+ * 44px. Schema in riêng ở dql_single_breadcrumb_schema().
+ *
+ * @param WP_Term|null $cat Chuyên mục chính của bài.
+ */
+function dql_single_breadcrumb( $cat ) {
+	$muc = dql_single_breadcrumb_items( $cat );
 	?>
 	<nav class="dql-crumb dql-bai__crumb" aria-label="<?php esc_attr_e( 'Đường dẫn', 'kadence-daquylucyen' ); ?>">
 		<?php foreach ( $muc as $i => $item ) : ?>
@@ -89,6 +103,58 @@ function dql_single_breadcrumb( $cat ) {
 	</nav>
 	<?php
 }
+
+/**
+ * Thêm BreadcrumbList vào khối schema của Rank Math trên trang bài viết.
+ *
+ * Ghi chú cũ ở đây nói Rank Math đã in BreadcrumbList, nhưng audit 30/11/2026
+ * cho thấy không trang nào có: Rank Math chỉ in khi bật module Breadcrumbs của
+ * nó, mà theme tự dựng đường dẫn nên module đó tắt. Theme in schema từ đúng các
+ * mục đang hiển thị, thêm tiêu đề bài làm mục cuối như Google khuyên.
+ *
+ * Rank Math đã có BreadcrumbList (ai đó bật module) thì để nguyên của nó.
+ *
+ * @param array $data Các thực thể schema Rank Math sắp in.
+ * @return array
+ */
+function dql_single_breadcrumb_schema( $data ) {
+	if ( ! is_singular( 'post' ) || isset( $data['BreadcrumbList'] ) ) {
+		return $data;
+	}
+
+	$post_id = get_queried_object_id();
+	$url     = get_permalink( $post_id );
+	$muc     = dql_single_breadcrumb_items( dql_post_main_category( $post_id ) );
+	$muc[]   = array(
+		'ten' => wp_strip_all_tags( get_the_title( $post_id ) ),
+		'url' => $url,
+	);
+
+	$ds = array();
+	foreach ( $muc as $i => $item ) {
+		$ds[] = array(
+			'@type'    => 'ListItem',
+			'position' => $i + 1,
+			'item'     => array(
+				'@id'  => $item['url'],
+				'name' => $item['ten'],
+			),
+		);
+	}
+
+	$data['BreadcrumbList'] = array(
+		'@type'           => 'BreadcrumbList',
+		'@id'             => $url . '#breadcrumb',
+		'itemListElement' => $ds,
+	);
+
+	if ( isset( $data['WebPage'] ) && is_array( $data['WebPage'] ) ) {
+		$data['WebPage']['breadcrumb'] = array( '@id' => $url . '#breadcrumb' );
+	}
+
+	return $data;
+}
+add_filter( 'rank_math/json_ld', 'dql_single_breadcrumb_schema', 30 );
 
 /**
  * Thuật ngữ từ điển có mặt trong bài, theo thứ tự xuất hiện.
