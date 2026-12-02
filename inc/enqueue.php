@@ -162,6 +162,24 @@ function dql_enqueue_styles() {
 		);
 	}
 
+	// Trang 404: ô tìm, lối đi tiếp và đếm ngược 10 giây về trang chủ.
+	if ( is_404() ) {
+		wp_enqueue_style(
+			'dql-404',
+			DQL_URI . '/assets/css/404.css',
+			array( 'dql-main' ),
+			dql_asset_version( 'assets/css/404.css' )
+		);
+
+		wp_enqueue_script(
+			'dql-404',
+			DQL_URI . '/assets/js/404.js',
+			array(),
+			dql_asset_version( 'assets/js/404.js' ),
+			true
+		);
+	}
+
 	// Giao diện chung: nút đổi chế độ, tiến độ đọc, header đã cuộn. Nạp cuối
 	// trang — không có nó thì mọi thứ vẫn dùng được.
 	wp_enqueue_script(

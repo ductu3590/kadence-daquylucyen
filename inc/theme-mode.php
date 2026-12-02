@@ -114,6 +114,9 @@ function dql_litespeed_khong_hoan( $loai_tru ) {
 	// Màn tìm kiếm (inc/tim.php): nút kính lúp cũng nằm trên header, cùng lý do.
 	$loai_tru[] = '/assets/js/tim.js';
 	$loai_tru[] = 'var dqlTim';
+	// Trang 404: bị hoãn thì không đếm ngược cho tới khi người đọc chạm vào trang,
+	// nghĩa là "sau 10 giây" thành "sau 10 giây kể từ lần chạm đầu".
+	$loai_tru[] = '/assets/js/404.js';
 	return $loai_tru;
 }
 add_filter( 'litespeed_optm_js_defer_exc', 'dql_litespeed_khong_hoan' );

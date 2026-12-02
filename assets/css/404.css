@@ -1,0 +1,122 @@
+/*
+ * Trang 404. Markup ở template-parts/content/error-404.php.
+ * Màu lấy từ palette nên tự đổi theo chế độ tối.
+ */
+
+.dql-404 {
+	padding-block: clamp(3rem, 8vw, 6rem);
+	text-align: center;
+}
+
+.dql-404__ma {
+	margin: 0;
+	font-size: clamp(4.5rem, 14vw, 8rem);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: var(--global-palette1);
+	opacity: 0.9;
+}
+
+.dql-404__tieu-de {
+	margin: 0.75rem 0 0;
+	font-size: clamp(1.6rem, 4vw, 2.25rem);
+	line-height: 1.25;
+	color: var(--global-palette3);
+}
+
+.dql-404__mo-ta {
+	max-width: 34rem;
+	margin: 1rem auto 0;
+	line-height: 1.7;
+	color: var(--global-palette5);
+}
+
+/* Đếm ngược */
+
+.dql-404__dem {
+	margin: 2rem auto 0;
+	padding: 1.25rem 1.5rem;
+	max-width: 34rem;
+	border: 1px solid var(--global-palette7);
+	border-radius: var(--dql-radius-lg, 16px);
+	background: var(--global-palette8);
+}
+
+.dql-404__dem[hidden] {
+	display: none;
+}
+
+.dql-404__dem-chu {
+	margin: 0;
+	color: var(--global-palette4);
+}
+
+.dql-404__so {
+	display: inline-block;
+	min-width: 1.5ch;
+	font-variant-numeric: tabular-nums;
+	color: var(--global-palette1);
+}
+
+.dql-404__nut {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.dql-404__nut [hidden] {
+	display: none;
+}
+
+/* Ô tìm kiếm */
+
+.dql-404__tim {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	max-width: 34rem;
+	margin: 2rem auto 0;
+	padding: 0.35rem 0.35rem 0.35rem 1rem;
+	border: 1px solid var(--global-palette7);
+	border-radius: 999px;
+	background: var(--global-palette9);
+}
+
+.dql-404__tim:focus-within {
+	border-color: var(--global-palette1);
+}
+
+.dql-404__tim-icon {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	color: var(--global-palette6);
+}
+
+.dql-404__tim-o {
+	flex: 1;
+	min-width: 0;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding: 0.5rem 0 !important;
+	font-size: 1rem;
+	color: var(--global-palette3);
+}
+
+.dql-404__tim-o:focus {
+	outline: none;
+}
+
+/* Lối đi tiếp */
+
+.dql-404__loi-di {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1.5rem;
+}
