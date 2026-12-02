@@ -19,7 +19,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$dql_cat    = dql_post_main_category();
+/*
+ * Trang tĩnh (Giới thiệu, Liên hệ, Miễn trừ…) dùng khuôn gốc của Kadence. Kadence
+ * đã in tiêu đề trang ở dải đầu trang; khuôn bài viết bên dưới in thêm một H1,
+ * thời gian đọc, nút Lưu/Chia sẻ và hộp thuật ngữ — không hợp với trang tĩnh.
+ */
+if ( is_page() ) {
+	load_template( get_template_directory() . '/template-parts/content/single-entry.php', false );
+	return;
+}
+
+$dql_cat   = dql_post_main_category();
 $dql_toc    = dql_toc_is_active();
 $dql_tn     = dql_single_glossary_terms( get_the_ID() );
 $dql_co_le  = $dql_toc || $dql_tn;
