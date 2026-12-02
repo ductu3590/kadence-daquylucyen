@@ -25,6 +25,19 @@ function dql_replace_footer() {
 add_action( 'init', 'dql_replace_footer' );
 
 /**
+ * Xoá cache LiteSpeed khi menu đổi.
+ *
+ * Menu footer (và menu chính) có trên mọi trang, nhưng LiteSpeed không tự xoá
+ * cache khi sửa menu: trang đã cache giữ link cũ tới 7 ngày. Gọi nhiều lần
+ * trong một request (lưu menu nhiều mục) cũng chỉ là một lần xoá.
+ */
+function dql_purge_khi_doi_menu() {
+	do_action( 'litespeed_purge_all' );
+}
+add_action( 'wp_update_nav_menu', 'dql_purge_khi_doi_menu' );
+add_action( 'wp_update_nav_menu_item', 'dql_purge_khi_doi_menu' );
+
+/**
  * Đăng ký các vùng đặt quảng cáo.
  *
  * Dùng widget thay vì ô nhập trong Customizer: widget nhận được mọi thứ, từ mã
