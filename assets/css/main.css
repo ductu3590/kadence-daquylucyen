@@ -427,6 +427,25 @@ a.dql-cat-label:hover {
 	--wpforms-button-text-color-alt: #fff;
 }
 
+/*
+ * Form đặt trong nội dung trang (trang Liên hệ). Không có bộ biến này thì nhãn
+ * mang màu mặc định của WPForms — đen 85% — và biến mất trên nền tối. Ô bo vừa
+ * phải thay vì bo tròn hẳn, vì có ô Nội dung nhiều dòng.
+ */
+.entry-content {
+	--wpforms-field-border-radius: 12px;
+	--wpforms-field-border-color: var(--global-palette6);
+	--wpforms-field-background-color: var(--global-palette9);
+	--wpforms-field-text-color: var(--global-palette3);
+	--wpforms-label-color: var(--global-palette3);
+	--wpforms-label-sublabel-color: var(--global-palette5);
+	--wpforms-button-border-radius: 999px;
+	--wpforms-button-background-color: var(--global-palette2);
+	--wpforms-button-background-color-alt: var(--global-palette1);
+	--wpforms-button-text-color: #fff;
+	--wpforms-button-text-color-alt: #fff;
+}
+
 /* Dòng dẫn nhỏ trên mỗi khối, kèm vạch khía — vết đục trên đá. */
 .dql-kicker {
 	display: flex;
