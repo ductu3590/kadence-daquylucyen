@@ -365,3 +365,26 @@ function dql_logo_khong_tai_luoi( $attr ) {
 	return $attr;
 }
 add_filter( 'wp_get_attachment_image_attributes', 'dql_logo_khong_tai_luoi', 20 );
+
+/**
+ * Không để logo giành fetchpriority="high".
+ *
+ * WordPress cho fetchpriority="high" vào ảnh "lớn" đầu tiên của trang, xét
+ * theo khổ file gốc (logo 1200×231). Logo đứng trước mọi ảnh nên luôn ăn suất
+ * đó, trong khi ảnh lớn thật (LCP) phía dưới mất ưu tiên. Trả kết quả sớm cho
+ * riêng logo thì WordPress bỏ qua cả bước tính lẫn bước đánh dấu "đã dùng suất
+ * high", và ảnh lớn kế tiếp nhận đúng suất ấy.
+ *
+ * @param array|false $thuoc_tinh Kết quả đã có, false nếu chưa ai tính.
+ * @param string      $the        Tên thẻ.
+ * @param array       $attr       Thuộc tính đang có của thẻ.
+ * @return array|false
+ */
+function dql_logo_khong_uu_tien( $thuoc_tinh, $the, $attr ) {
+	if ( 'img' === $the && ! empty( $attr['class'] ) && false !== strpos( $attr['class'], 'custom-logo' ) ) {
+		return array( 'decoding' => 'async' );
+	}
+
+	return $thuoc_tinh;
+}
+add_filter( 'pre_wp_get_loading_optimization_attributes', 'dql_logo_khong_uu_tien', 10, 3 );
