@@ -61,6 +61,7 @@ function dql_featured_card( $post, $size, $extra ) {
 					'loading'       => 'eager',
 					'decoding'      => 'async',
 					'fetchpriority' => $lon ? 'high' : 'auto',
+					'data-no-lazy'  => '1', // LiteSpeed tải lười cả ảnh có loading=eager — phải báo riêng.
 					'sizes'         => $lon
 						? '(min-width: 1024px) 760px, 100vw'
 						: '(min-width: 1024px) 480px, 50vw', // Hai thẻ nhỏ đứng cạnh nhau cả trên điện thoại.

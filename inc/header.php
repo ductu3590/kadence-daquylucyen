@@ -335,3 +335,33 @@ function dql_ui_strings() {
 		'lenDauTrang' => __( 'Lên đầu trang', 'kadence-daquylucyen' ),
 	);
 }
+
+/**
+ * Logo đầu trang: không tải lười, và báo đúng khổ hiển thị.
+ *
+ * - LiteSpeed thay ảnh bằng khung SVG rồi chờ JS mới tải ảnh thật: logo nằm
+ *   ngay đầu màn hình nên chậm thấy rõ. data-no-lazy bảo LiteSpeed bỏ qua.
+ * - sizes mặc định của WordPress là khổ file gốc (1200px), trình duyệt tải
+ *   bản 1200px cho một logo chỉ rộng tối đa 165px (Customizer: 165 / 150 /
+ *   135px). Báo đúng khổ thì trình duyệt chọn bản 300px hoặc 768px.
+ *
+ * Kadence in logo bằng wp_get_attachment_image() với class custom-logo.
+ *
+ * @param array $attr Thuộc tính thẻ img.
+ * @return array
+ */
+function dql_logo_khong_tai_luoi( $attr ) {
+	if ( empty( $attr['class'] ) || false === strpos( $attr['class'], 'custom-logo' ) ) {
+		return $attr;
+	}
+
+	$attr['data-no-lazy'] = '1';
+	unset( $attr['loading'] );
+
+	if ( false === strpos( $attr['class'], 'svg-logo-image' ) ) {
+		$attr['sizes'] = '(max-width: 767px) 135px, (max-width: 1024px) 150px, 165px';
+	}
+
+	return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'dql_logo_khong_tai_luoi', 20 );
